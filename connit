@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tienda Virtual - Valemas</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f0f0f0; margin: 0; padding: 20px;}
+  .producto { background: white; padding: 15px; margin-bottom: 20px; border-radius: 8px; max-width: 350px; }
+  img { max-width: 100%; border-radius: 8px; }
+  label { display: block; margin: 10px 0 5px; font-weight: bold; }
+  select, button { width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ccc; }
+  button { background: #007bff; color: white; font-weight: bold; border: none; cursor: pointer; }
+  button:hover { background: #0056b3; }
+  #chatButton { position: fixed; bottom: 20px; right: 20px; background: #25d366; border-radius: 50%; width: 60px; height: 60px; font-size: 30px; color: white; border: none; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<h1>Valemas - Tienda Virtual</h1>
+
+<div class="producto" id="producto1">
+  <img src="https://instagram.fbog2-2.fna.fbcdn.net/v/t51.2885-15/benilda1.jpg" alt="Camisa Azul" />
+  <label for="color1">Color:</label>
+  <select id="color1">
+    <option value="Azul">Azul</option>
+    <option value="Rojo">Rojo</option>
+    <option value="Negro">Negro</option>
+  </select>
+  <label for="talla1">Talla:</label>
+  <select id="talla1">
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="agregarAlCarrito('Camisa Azul', 'producto1')">Agregar al carrito</button>
+</div>
+
+<div class="producto" id="producto2">
+  <img src="https://instagram.fbog2-2.fna.fbcdn.net/v/t51.2885-15/benilda2.jpg" alt="Pantalón Negro" />
+  <label for="color2">Color:</label>
+  <select id="color2">
+    <option value="Negro">Negro</option>
+    <option value="Gris">Gris</option>
+    <option value="Azul">Azul</option>
+  </select>
+  <label for="talla2">Talla:</label>
+  <select id="talla2">
+    <option value="30">30</option>
+    <option value="32">32</option>
+    <option value="34">34</option>
+    <option value="36">36</option>
+  </select>
+  <button onclick="agregarAlCarrito('Pantalón Negro', 'producto2')">Agregar al carrito</button>
+</div>
+
+<h2>Carrito</h2>
+<ul id="carritoLista"></ul>
+<button onclick="finalizarCompra()">Finalizar Compra</button>
+
+<button id="chatButton" title="Chatear con nosotros" onclick="abrirChat()">💬</button>
+
+<script>
+  const carrito = [];
+
+  function agregarAlCarrito(nombre, productoId) {
+    const color = document.querySelector(`#${productoId} select[id^="color"]`).value;
+    const talla = document.querySelector(`#${productoId} select[id^="talla"]`).value;
+    carrito.push({ nombre, color, talla });
+    mostrarCarrito();
+  }
+
+  function mostrarCarrito() {
+    const lista = document.getElementById('carritoLista');
+    lista.innerHTML = '';
+    carrito.forEach((item, index) => {
+      lista.innerHTML += `<li>${item.nombre} - Color: ${item.color}, Talla: ${item.talla} <button onclick="quitarDelCarrito(${index})">X</button></li>`;
+    });
+  }
+
+  function quitarDelCarrito(index) {
+    carrito.splice(index, 1);
+    mostrarCarrito();
+  }
+
+  function finalizarCompra() {
+    if (carrito.length === 0) {
+      alert('Tu carrito está vacío');
+      return;
+    }
+    const resumen = carrito.map(item => `${item.nombre} (Color: ${item.color}, Talla: ${item.talla})`).join('\n');
+    alert('Gracias por tu compra:\n' + resumen);
+    enviarEmail(resumen);
+    carrito.length = 0;
+    mostrarCarrito();
+  }
+
+  function enviarEmail(resumen) {
+    // Para enviar email sin servidor se usan servicios externos o mailto:
+    const email = 'pimientourenacarmenpaola@gmail.com';
+    const subject = encodeURIComponent('Nueva compra en Valemas');
+    const body = encodeURIComponent(`Detalles de la compra:\n${resumen}`);
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  }
+
+  function abrirChat() {
+    window.open('https://wa.me/3194991840', '_blank');
+  }
+</script>
+
+</body>
+</html> 
